@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.env
+.env.local
+.DS_Store
+.claude/.autopilot-active
+.claude/.autopilot-finished
+.claude/.acceptance-lock*
+.claude/settings.local.json
