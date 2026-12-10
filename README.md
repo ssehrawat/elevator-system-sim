@@ -354,7 +354,8 @@ stage at a time. A planning agent drafted the plan and I confirmed its worked
 examples; a testing agent wrote the acceptance tests from the plan before any
 code existed; an engineering agent implemented against them; a separate review
 agent reported findings without editing; and the commands in this README were
-then run for real. The plans are in `docs/plans/`.
+then run for real. The plans are in `docs/plans/`. The agent setup is at
+https://github.com/ssehrawat/claude-code-setup.
 
 ## Future improvements
 
