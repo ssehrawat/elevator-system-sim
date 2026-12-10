@@ -1,0 +1,33 @@
+# CI for elevator-sim: lint, type check and test on Python 3.11.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # WHY 3.11: it is the oldest version pyproject.toml supports, so CI
+          # catches any use of a newer language or library feature.
+          python-version: '3.11'
+      - name: Install
+        # WHY the plot extra: CI is where scripts/plot_positions.py is tested
+        # with matplotlib present; without it that test would only be skipped.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,plot]"
+      - name: Lint
+        run: ruff check .
+      # WHY a separate type-check step: the package is meant to be mypy-strict
+      # clean, and a failure here should be named as such in the run summary.
+      - name: Type check
+        run: mypy --strict src
+      - name: Test
+        run: pytest

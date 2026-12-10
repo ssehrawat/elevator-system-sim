@@ -1,0 +1,4 @@
+id,car,request_time,board_time,drop_time,wait_time,total_time
+passenger1,0,0,0,50,0,50
+passenger2,0,0,0,36,0,36
+passenger3,1,10,29,48,19,38

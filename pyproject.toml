@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elevator-sim"
+version = "0.1.0"
+description = "Discrete-time destination-dispatch elevator simulator with a cost-based scheduler."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+elevator-sim = "elevator_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src"]
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "D", "UP", "B", "SIM", "N", "PT", "RUF"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+# WHY: `pytest.raises(ValueError)` without `match` is deliberate where a test
+# asserts only the exception type that the interface promises.
+"tests/**" = ["PT011"]
+# WHY: this file's import order predates the py311 target, under which
+# `tomllib` counts as standard library; the file is kept byte-stable.
+"tests/acceptance/test_acceptance_repository.py" = ["I001"]

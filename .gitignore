@@ -10,3 +10,18 @@ __pycache__/
 .claude/.autopilot-finished
 .claude/.acceptance-lock*
 .claude/settings.local.json
+
+# Python tooling
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Default output of `python -m elevator_sim run` in the repository root
+/positions.csv
+/passengers.csv
+/positions.png
+
+# Kept local, not published
+/CLAUDE.md
